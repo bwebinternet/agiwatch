@@ -38,7 +38,7 @@ Reply with JSON only:
  "lab_country": "ISO 3166-1 alpha-2 code or null",
  "lab_website": "https://... or null",
  "date": "YYYY-MM-DD of the release or event",
- "model_name": "model name exactly as the lab writes it, without the lab name (only for kind=model)",
+ "model_name": "model name exactly as the lab writes it, without the lab name (only for kind=model). If several sizes or variants of one family are released together, give the family or flagship name once (e.g. 'Phonon', not 'Phonon 4.5M, Phonon 13M') and mention the variants in claims.",
  "model_kind": one of {kinds},
  "access": one of {access},
  "milestone_type": one of {types},
@@ -67,6 +67,14 @@ def article_text(url, teaser):
 LEGAL = re.compile(r"[,\s]+(inc|incorporated|corp|corporation|ltd|limited|llc|gmbh|ag|sas|sa|plc)\.?$", re.I)
 
 
+# Different spellings of the same organisation -> one lab page
+LAB_ALIAS = {"meta-platforms": ("meta", "Meta"), "meta-ai": ("meta", "Meta"), "facebook": ("meta", "Meta"),
+             "alphabet": ("google", "Google"), "google-ai": ("google", "Google"), "google-research": ("google", "Google"),
+             "deepmind": ("google-deepmind", "Google DeepMind"), "mistral": ("mistral-ai", "Mistral AI"),
+             "x-ai": ("xai", "xAI"), "deepseek-ai": ("deepseek", "DeepSeek"), "alibaba-cloud": ("alibaba", "Alibaba"),
+             "qwen": ("alibaba", "Alibaba"), "microsoft-ai": ("microsoft", "Microsoft"), "amazon-web-services": ("amazon", "Amazon")}
+
+
 def ensure_lab(site, rec):
     name = (rec.get("lab") or "").strip()
     while LEGAL.search(name):
@@ -74,6 +82,9 @@ def ensure_lab(site, rec):
     if not name:
         return None
     slug = slugify(name)
+    slug, name = LAB_ALIAS.get(slug, (slug, name))
+    if rec.get("kind") == "model" and slug == "google":  # Gemini, Veo, Imagen etc. come from Google DeepMind
+        slug, name = "google-deepmind", "Google DeepMind"
     lab = next((l for l in site["labs"] if l["slug"] == slug), None)
     if not lab:
         site["labs"].append({"slug": slug, "name": name, "type": rec.get("lab_type") if rec.get("lab_type") in LAB_TYPES else "Startup",
@@ -109,13 +120,14 @@ def merge(site, rec, item):
                                "summary": rec["summary"], "claims": (rec.get("claims") or [])[:3],
                                "benchmarks": (rec.get("benchmarks") or [])[:8], "sources": [source]})
         return "new"
-    # milestone: same type + same lab within 5 days + similar title = same event
+    # milestone: same type + same lab, same day (or within 5 days with a similar title) = same event
     mtype = rec.get("milestone_type") if rec.get("milestone_type") in TYPES else "Research"
     for x in site["milestones"]:
-        if x["type"] == mtype and x.get("lab") == lab and \
-                abs((dt.date.fromisoformat(x["date"]) - dt.date.fromisoformat(date)).days) <= 5:
-            a, b = words(x["title"]), words(rec.get("title"))
-            if a and b and len(a & b) / min(len(a), len(b)) >= 0.5:
+        days = abs((dt.date.fromisoformat(x["date"]) - dt.date.fromisoformat(date)).days)
+        if x["type"] == mtype and x.get("lab") == lab and days <= 5:
+            a, b = words(x["title"]) | words(x["summary"]), words(rec.get("title")) | words(rec.get("summary"))
+            overlap = len(a & b) / min(len(a), len(b)) if a and b else 0
+            if (lab and days <= 1 and overlap >= 0.25) or overlap >= 0.45:
                 if source["url"] not in {s["url"] for s in x["sources"]}:
                     x["sources"].append(source)
                 return "merged"
