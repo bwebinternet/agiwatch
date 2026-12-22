@@ -29,7 +29,7 @@ export default function Home() {
           {week && <div className="panel">
             <h2>This week</h2>
             <h3 style={{ fontSize: 22, margin: '6px 0 8px' }}><a href={`/weekly/${week.slug}/`} style={{ textDecoration: 'none' }}>{week.title}</a></h3>
-            <p style={{ fontFamily: 'var(--serif)', fontSize: 16, color: 'var(--ink)' }}>{week.intro.split('\n\n')[0].slice(0, 260)}…</p>
+            <p style={{ fontFamily: 'var(--serif)', fontSize: 16, color: 'inherit' }}>{week.intro.split('\n\n')[0].slice(0, 260)}…</p>
           </div>}
           <div className="panel">
             <h2>Latest models</h2>

@@ -1,13 +1,13 @@
 /* Look: a printed logbook / technical register. Heavy grotesk, numbered entries, strict grid, one rust accent. */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#fafaf7,#121211);
-  --ink:light-dark(#0c0c0b,#eeeee8);
-  --soft:light-dark(#62625c,#a2a29a);
-  --hair:light-dark(#dcdcd4,#32322e);
-  --rule:light-dark(#0c0c0b,#eeeee8);
-  --acc:light-dark(#b3401b,#f08a62);
-  --tint:light-dark(#f1efe8,#1b1b19);
+  --bg:light-dark(#ffffff,#0b0b0b);
+  --ink:light-dark(#0a0a0a,#f2f2f2);
+  --soft:light-dark(#5a5a5a,#a8a8a8);
+  --hair:light-dark(#e3e3e3,#2a2a2a);
+  --rule:light-dark(#0a0a0a,#f2f2f2);
+  --acc:light-dark(#d91e18,#ff5a4f);
+  --tint:light-dark(#0a0a0a,#f2f2f2);
   --grot:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;
   --serif:"Source Serif 4 Variable","Source Serif 4",Georgia,serif;
 }
@@ -19,7 +19,7 @@ h1,h2,h3{font-family:var(--grot);font-weight:800;letter-spacing:-.02em;line-heig
 .label,.meta,nav,.tbl th,.facts,.filters,.foot,.edition{font-family:var(--grot)}
 .label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 .soft{color:var(--soft)}
-.sample{background:light-dark(#f3e7d9,#2a2019);font:500 14px/1.4 var(--grot);padding:9px 0;text-align:center}
+.sample{background:var(--ink);color:var(--bg);font:500 14px/1.4 var(--grot);padding:9px 0;text-align:center}
 
 /* Masthead */
 .mast{border-bottom:6px solid var(--rule)}
@@ -64,13 +64,16 @@ h1,h2,h3{font-family:var(--grot);font-weight:800;letter-spacing:-.02em;line-heig
 @media(max-width:560px){.entry{grid-template-columns:minmax(0,1fr);gap:6px}.when b{display:inline;font-size:22px;margin-right:8px}.when span{display:inline}}
 
 /* Side panel */
-.panel{background:var(--tint);padding:22px 24px;border-top:6px solid var(--rule)}
+.panel{background:var(--tint);color:var(--bg);padding:22px 24px}
+.panel a{color:var(--bg)}
+.panel .figs div,.panel li{border-color:light-dark(#333,#ccc)}
+.panel .figs dt,.panel p,.panel .soft{color:light-dark(#b5b5b5,#555)}
 .panel h2{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 .figs{margin:0}
 .figs div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}
 .figs dt{font:500 15px var(--grot);color:var(--soft)}.figs dd{margin:0;font:800 30px/1 var(--grot);letter-spacing:-.02em}
 .panel p{font:400 14px/1.5 var(--grot);color:var(--soft);margin:12px 0 0}
-.panel + .panel{margin-top:28px}
+.panel + .panel{margin-top:20px}
 .panel ol{margin:0;padding:0 0 0 22px;font:600 15px/1.5 var(--grot)}
 .panel li{padding:6px 0;border-bottom:1px solid var(--hair)}.panel li a{text-decoration:none}
 
