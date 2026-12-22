@@ -2,144 +2,544 @@
  "site": {
   "name": "AGI Watch",
   "url": "https://agiwatch.eu",
-  "sample": true,
+  "sample": false,
   "updated": "2026-12-22"
  },
  "labs": [
   {
-   "slug": "example-lab",
-   "name": "Example Lab",
-   "country": "US",
+   "slug": "openai",
+   "name": "OpenAI",
    "type": "Frontier lab",
-   "website": "https://example.com",
-   "description": "Sample lab used to preview the layout."
+   "country": "US",
+   "website": "https://openai.com",
+   "description": ""
   },
   {
-   "slug": "sample-research",
-   "name": "Sample Research",
-   "country": "FR",
-   "type": "Open-weights lab",
-   "website": "https://example.com",
-   "description": "Sample lab used to preview the layout."
-  },
-  {
-   "slug": "demo-institute",
-   "name": "Demo Institute",
+   "slug": "google-deepmind",
+   "name": "Google DeepMind",
+   "type": "Frontier lab",
    "country": "GB",
-   "type": "Safety institute",
-   "website": "https://example.com",
-   "description": "Sample organisation used to preview the layout."
+   "website": "https://deepmind.google",
+   "description": ""
+  },
+  {
+   "slug": "hugging-face",
+   "name": "Hugging Face",
+   "type": "Startup",
+   "country": "US",
+   "website": "https://huggingface.co",
+   "description": ""
+  },
+  {
+   "slug": "gradium",
+   "name": "Gradium",
+   "type": "Startup",
+   "country": null,
+   "website": null,
+   "description": ""
+  },
+  {
+   "slug": "moonshot-ai",
+   "name": "Moonshot AI",
+   "type": "Startup",
+   "country": "CN",
+   "website": "https://kimi.ai",
+   "description": ""
+  },
+  {
+   "slug": "anthropic",
+   "name": "Anthropic",
+   "type": "Frontier lab",
+   "country": "US",
+   "website": "https://www.anthropic.com",
+   "description": ""
+  },
+  {
+   "slug": "google",
+   "name": "Google",
+   "type": "Big tech",
+   "country": "US",
+   "website": "https://deepmind.google",
+   "description": ""
+  },
+  {
+   "slug": "meta-platforms",
+   "name": "Meta Platforms",
+   "type": "Big tech",
+   "country": "US",
+   "website": "https://ai.meta.com",
+   "description": ""
+  },
+  {
+   "slug": "mistral-ai",
+   "name": "Mistral AI",
+   "type": "Open-weights lab",
+   "country": "FR",
+   "website": "https://mistral.ai",
+   "description": ""
   }
  ],
  "models": [
   {
-   "slug": "example-lab-atlas-3",
-   "name": "Atlas 3",
-   "lab": "example-lab",
-   "released": "2026-12-18",
-   "kind": "Reasoning model",
-   "access": "API",
-   "summary": "Sample entry: a reasoning model with a longer context window and better tool use than its predecessor.",
+   "slug": "openai-gpt-62-cyber",
+   "name": "GPT-6.2 Cyber",
+   "lab": "openai",
+   "released": "2026-12-21",
+   "kind": "Language model",
+   "access": "Research preview",
+   "summary": "OpenAI released GPT-6.2 Cyber, a model for finding exploits, patching vulnerabilities, and testing patch robustness, offered to select customers via Daybreak and Amazon Bedrock. It also expanded access to other models with fewer cybersecurity refusals.",
    "claims": [
-    "Sample claim: improved coding on internal tests",
-    "Sample claim: 1M-token context"
+    "Achieves arbitrary code execution in 82.7% of ExploitBench Plus cases",
+    "Can analyze and patch compiled binaries, testing fixes on devices or emulators",
+    "Needs little human guidance beyond a threat model and high-level objective"
    ],
    "benchmarks": [
     {
-     "name": "Sample benchmark",
-     "score": "71.2%"
+     "name": "ExploitBench Plus",
+     "score": "82.7% arbitrary code execution"
     }
    ],
    "sources": [
     {
-     "title": "Sample source",
-     "url": "https://example.com",
-     "publisher": "Example News"
-    }
-   ]
-  },
-  {
-   "slug": "sample-research-open-7",
-   "name": "Open-7",
-   "lab": "sample-research",
-   "released": "2026-12-15",
-   "kind": "Language model",
-   "access": "Open weights",
-   "summary": "Sample entry: an open-weights model released under a permissive licence for commercial use.",
-   "claims": [
-    "Sample claim: runs on a single GPU"
-   ],
-   "benchmarks": [],
-   "sources": [
+     "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+     "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+     "publisher": "OpenAI"
+    },
     {
-     "title": "Sample source",
-     "url": "https://example.com",
-     "publisher": "Example News"
+     "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+     "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+     "publisher": "TechCrunch AI"
     }
    ]
   },
   {
-   "slug": "example-lab-atlas-2",
-   "name": "Atlas 2",
-   "lab": "example-lab",
-   "released": "2026-06-02",
+   "slug": "openai-gpt-63-astra",
+   "name": "GPT-6.3 Astra",
+   "lab": "openai",
+   "released": "2026-12-11",
    "kind": "Multimodal model",
    "access": "API",
-   "summary": "Sample entry: earlier model of the same family.",
-   "claims": [],
+   "summary": "OpenAI released GPT-6.3 Astra, its new flagship model, for hard coding, design, and professional work. It can also process audio and video directly, not only through transcripts or extracted frames.",
+   "claims": [
+    "Sets a new frontier across coding, visual design, and professional work",
+    "Beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth Fable's cost",
+    "Processes sound and video directly as tokens, catching motion and audio details transcripts miss"
+   ],
+   "benchmarks": [
+    {
+     "name": "Vals Index v2.3 (Professional work)",
+     "score": "71.7%"
+    },
+    {
+     "name": "AA Intelligence Index v5.0.2 (General capabilities)",
+     "score": "64.0"
+    },
+    {
+     "name": "Terminal-Bench 4.1 (Agentic coding)",
+     "score": "67.3%"
+    },
+    {
+     "name": "FrontierCode-AA 2.0 (Agentic coding)",
+     "score": "48.4%"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Introducing GPT‑6.3 Astra",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+     "publisher": "OpenAI"
+    }
+   ]
+  },
+  {
+   "slug": "gradium-phonon-45m-phonon-68m-phonon-13m",
+   "name": "Phonon 4.5M, Phonon 6.8M, Phonon 13M",
+   "lab": "gradium",
+   "released": "2026-12-15",
+   "kind": "Audio model",
+   "access": "Open weights",
+   "summary": "Gradium open-sourced three small English text-to-speech models, from 11.5 MB to 22.1 MB, for on-device use. The 13M model beats the earlier 31M model on accuracy and listener preference.",
+   "claims": [
+    "Phonon 13M makes fewer word errors than the 31M model on hard sentences",
+    "Listeners preferred Phonon 13M over the 31M model in 89 of 152 comparisons",
+    "New 2.7M-parameter codec decoder is almost four times smaller than the previous one"
+   ],
+   "benchmarks": [
+    {
+     "name": "Hard sentences word error rate (Phonon 13M)",
+     "score": "1.83% WER (vs 2.08% for Phonon 31M)"
+    },
+    {
+     "name": "Blind listening test Elo (Phonon 13M)",
+     "score": "1563 (vs 1512 for Phonon 31M)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+     "url": "https://huggingface.co/blog/phonon-small",
+     "publisher": "Hugging Face"
+    }
+   ]
+  },
+  {
+   "slug": "google-deepmind-lyria-4",
+   "name": "Lyria 4",
+   "lab": "google-deepmind",
+   "released": "2026-12-15",
+   "kind": "Audio model",
+   "access": "API",
+   "summary": "Google DeepMind released Lyria 4, a music-generation model producing up to five minutes of audio, with better instruction following, iterative editing, and file-upload support. It is available via the Gemini API, the Gemini app, and Flow Music.",
+   "claims": [
+    "Generates up to five minutes of audio with improved instruction following and iterative editing",
+    "Plans song structure such as beats, verses, and instrumentation before generating audio",
+    "Allows isolating and replacing elements like vocals or beats, and uploaded references are preserved"
+   ],
    "benchmarks": [],
    "sources": [
     {
-     "title": "Sample source",
-     "url": "https://example.com",
-     "publisher": "Example News"
+     "title": "Google announces Lyria 4 music AI with more \"creative control\"",
+     "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+     "publisher": "Ars Technica AI"
+    }
+   ]
+  },
+  {
+   "slug": "moonshot-ai-kimi-k32-flash",
+   "name": "Kimi K3.2 Flash",
+   "lab": "moonshot-ai",
+   "released": "2026-12-22",
+   "kind": "Multimodal model",
+   "access": "API",
+   "summary": "Moonshot AI released Kimi K3.2 Flash, a small, low-cost model for high-volume everyday tasks, with a 1-million-token context window and image and video support.",
+   "claims": [
+    "Designed for speed and cost on high-volume tasks like summarization and extraction",
+    "Works with K3.1 Pro, which orchestrates parallel Flash subagents on larger tasks",
+    "Costs 30 cents per million input tokens and $1.20 per million output tokens"
+   ],
+   "benchmarks": [
+    {
+     "name": "MMMU-Pro",
+     "score": "83.9"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Moonshot launches Kimi K3.2 Flash, the company’s first small model for everyday work",
+     "url": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "slug": "anthropic-claude-opus-56",
+   "name": "Claude Opus 5.6",
+   "lab": "anthropic",
+   "released": "2026-12-21",
+   "kind": "Language model",
+   "access": "API",
+   "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6, aimed at coding, analysis and design work. Opus 5.6 ships with a contested block on external pretraining research.",
+   "claims": [
+    "Opus 5.6 improves vision, front-end web development and reading of dense charts over Opus 5.5.",
+    "At high effort, Opus 5.6 matches a rival's best Intelligence Index result at about a third of the cost.",
+    "A classifier routes pretraining research on Opus 5.6 to Opus 5.5, affecting under 0.1% of sessions."
+   ],
+   "benchmarks": [
+    {
+     "name": "FrontierCode 2.0",
+     "score": "57.6%"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 amid backlash over its pretraining block",
+     "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "slug": "openai-gpt-ada",
+   "name": "GPT-Ada",
+   "lab": "openai",
+   "released": "2026-12-21",
+   "kind": "Language model",
+   "access": "Research preview",
+   "summary": "OpenAI introduced GPT-Ada, a frontier model for chip design, coding, robotics and science, opened to a limited group via its Voyager program. It reportedly outperforms GPT-6.3 Astra on chip design uplift.",
+   "claims": [
+    "Chip designs generated by GPT-Ada run five times faster on average than a reference core, per OpenAI simulations.",
+    "GPT-Ada built a 375,000-line JavaScript engine from a single prompt that passed nearly all of OpenAI's quality tests.",
+    "Voyager gives select companies and researchers access, with some capabilities unique to specific customers."
+   ],
+   "benchmarks": [],
+   "sources": [
+    {
+     "title": "OpenAI’s latest GPT-Ada model makes chip design, physics advances",
+     "url": "https://siliconangle.com/2026/12/21/openais-latest-gpt-ada-model-makes-chip-design-physics-advances/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "slug": "google-gemini-helium",
+   "name": "Gemini Helium",
+   "lab": "google",
+   "released": "2026-12-18",
+   "kind": "Language model",
+   "access": "API",
+   "summary": "Google released Gemini Helium, a midrange general-purpose model balancing output quality and cost. It targets multi-step engineering and business automation tasks, and is available to developers through an API.",
+   "claims": [
+    "Performs some coding tasks up to 30% more cost-efficiently than Google's previous midrange model",
+    "Cut unrequested actions by over 50% in internal tests, with fewer file reads",
+    "Scored 52% on AutomationBench v1.5, ahead of GPT-6.1 Terra and Claude Sonnet 5.5"
+   ],
+   "benchmarks": [
+    {
+     "name": "AutomationBench v1.5",
+     "score": "52%"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Foundation Friday: Google, OpenAI and Meta release new AI models",
+     "url": "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "slug": "meta-platforms-muse-realtime-voice",
+   "name": "Muse Realtime Voice",
+   "lab": "meta-platforms",
+   "released": "2026-12-17",
+   "kind": "Audio model",
+   "access": "API",
+   "summary": "Meta released Muse Realtime Voice, a speech-to-speech model that replies to spoken requests within a few hundred milliseconds. It scored 87 on the AA Speech-to-Speech Index, ahead of nearly all rivals assessed.",
+   "claims": [
+    "Begins replying to spoken requests within a few hundred milliseconds",
+    "Routes complex prompts to a more capable LLM in the background without interrupting conversation",
+    "Supports over 70 languages, with production-grade reliability in 11 at launch"
+   ],
+   "benchmarks": [
+    {
+     "name": "AA Speech-to-Speech Index",
+     "score": "87"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Meta launches Muse Realtime Voice speech model",
+     "url": "https://siliconangle.com/2026/12/17/meta-launches-muse-realtime-voice-speech-model/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "slug": "mistral-ai-mistral-5-nano",
+   "name": "Mistral 5 Nano",
+   "lab": "mistral-ai",
+   "released": "2026-12-17",
+   "kind": "Language model",
+   "access": "Open weights",
+   "summary": "Mistral AI launched the first two Mistral 5 family models, Nano and Flash, in preview, developed with Nvidia. The company says they are the best open-weight models it has released.",
+   "claims": [
+    "Nano has 95 billion total parameters, with 7 billion active, at frontier-class intelligence.",
+    "Flash has 422 billion parameters, 24 billion active, matching DeepSeek, GLM and Qwen intelligence.",
+    "Nano holds the industry's highest refusal rates for malicious requests, per the company."
+   ],
+   "benchmarks": [
+    {
+     "name": "Artificial Analysis Intelligence Index",
+     "score": "35.6"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Mistral announces Nano and Flash, the first two Mistral 5 AI family models",
+     "url": "https://siliconangle.com/2026/12/17/mistral-announces-nano-and-flash-the-first-two-mistral-5-ai-family-models/",
+     "publisher": "SiliconANGLE AI"
     }
    ]
   }
  ],
  "milestones": [
   {
-   "id": "m1",
-   "date": "2026-12-19",
-   "type": "Safety research",
-   "lab": "demo-institute",
-   "title": "Sample: evaluation of agent autonomy published",
-   "summary": "Sample entry: a safety institute publishes results from testing how far agents can act without supervision.",
+   "id": "2026-12-18-openai-models-write-optimized-inference-kernels-fo",
+   "date": "2026-12-18",
+   "type": "Research",
+   "lab": "openai",
+   "title": "OpenAI models write optimized inference kernels for unfamiliar Etched hardware",
+   "summary": "OpenAI's models generated and optimized inference software for Etched hardware, absent from their training data, reaching near-roofline performance. They also improved already-optimized Kimi and DeepSeek workloads on that hardware, suggesting generalization across compute platforms.",
    "sources": [
     {
-     "title": "Sample source",
-     "url": "https://example.com",
-     "publisher": "Example News"
+     "title": "From better models to faster inference with Etched",
+     "url": "https://openai.com/index/faster-inference-with-etched",
+     "publisher": "OpenAI"
     }
    ]
   },
   {
-   "id": "m2",
-   "date": "2026-12-16",
+   "id": "2026-12-14-openai-publishes-approach-to-preserving-human-unde",
+   "date": "2026-12-14",
+   "type": "Safety research",
+   "lab": "openai",
+   "title": "OpenAI publishes approach to preserving human understanding alongside superintelligence",
+   "summary": "OpenAI's Head of Alignment argues that preserving human comprehension and agency should be an explicit goal as AI advances. The post outlines research directions, including weaker-supervision training and legibility, and invites wider discussion.",
+   "sources": [
+    {
+     "title": "Preserving human understanding in the age of superintelligence",
+     "url": "https://openai.com/index/preserving-human-understanding",
+     "publisher": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-openais-astra-agents-cut-mazda-car-drag-93-in-simu",
+   "date": "2026-12-09",
+   "type": "Industry",
+   "lab": "openai",
+   "title": "OpenAI's Astra agents cut Mazda car drag 9.3% in simulation",
+   "summary": "OpenAI and Mazda show AI agents autonomously redesigning car parts and whole-vehicle aerodynamics through simulation. The work points to faster automotive engineering cycles, with simulation speed becoming the main bottleneck.",
+   "sources": [
+    {
+     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+     "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+     "publisher": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-openai-publishes-per-query-water-and-electricity-s",
+   "date": "2026-12-09",
+   "type": "Research",
+   "lab": "openai",
+   "title": "OpenAI publishes per-query water and electricity study for ChatGPT and Codex",
+   "summary": "OpenAI published what it calls the first industry study reporting both data-centre water and grid water use for AI queries. Its median query used 0.33 watt-hours.",
+   "sources": [
+    {
+     "title": "How much water and electricity does AI use?",
+     "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+     "publisher": "OpenAI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-gemini-agents-aid-quantum-proof-protein-prediction",
+   "date": "2026-12-15",
+   "type": "Research",
+   "lab": "google-deepmind",
+   "title": "Gemini agents aid quantum proof, protein prediction and enzyme design",
+   "summary": "Google DeepMind published case studies of scientists using Gemini models in Antigravity for quantum physics, protein structure prediction and enzyme engineering. The work shows agentic AI speeding up verified research results.",
+   "sources": [
+    {
+     "title": "How Gemini 4 is helping scientists accelerate their research",
+     "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+     "publisher": "Google DeepMind"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-google-shares-gemini-case-studies-in-quantum-physi",
+   "date": "2026-12-15",
+   "type": "Research",
+   "lab": "google-deepmind",
+   "title": "Google shares Gemini case studies in quantum physics, proteins, enzymes",
+   "summary": "Google DeepMind published case studies of scientists using Gemini models in Google Antigravity for a formally verified quantum memory proof, improved AlphaFold 3 predictions, and enzyme design tested in wet labs.",
+   "sources": [
+    {
+     "title": "How Gemini 4 is helping scientists accelerate their research",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+     "publisher": "Google AI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-hugging-face-maps-72-third-party-ai-evaluators-and",
+   "date": "2026-12-17",
+   "type": "Research",
+   "lab": "hugging-face",
+   "title": "Hugging Face maps 72 third-party AI evaluators and their model access",
+   "summary": "Hugging Face released an interactive Rolodex of 72 AI evaluation organizations, finding 31 with pre-release or embedded model access, mostly based in the US and UK.",
+   "sources": [
+    {
+     "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+     "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+     "publisher": "Hugging Face"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-hugging-face-releases-recall-eval-benchmark-for-co",
+   "date": "2026-12-09",
+   "type": "Benchmark",
+   "lab": "hugging-face",
+   "title": "Hugging Face releases recall-eval benchmark for coding-agent memory tools",
+   "summary": "Hugging Face released recall-eval, a benchmark of 676 questions across six sets of coding-agent and chat transcripts, to measure how well memory tools find past answers. It includes a scorer and a baseline tool.",
+   "sources": [
+    {
+     "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+     "url": "https://huggingface.co/blog/recall-eval",
+     "publisher": "Hugging Face"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-congress-passes-ai-chip-export-control-bills-sent-",
+   "date": "2026-12-21",
    "type": "Policy",
    "lab": null,
-   "title": "Sample: new rules for general-purpose AI models take effect",
-   "summary": "Sample entry: obligations for providers of general-purpose models start to apply.",
+   "title": "Congress passes AI chip export control bills sent to Trump",
+   "summary": "Congress sent three bills tightening AI chip export oversight to the president after a Nvidia security scandal. The bills add oversight, limit chipmaking equipment exports, and require location-check mechanisms on advanced chips.",
    "sources": [
     {
-     "title": "Sample source",
-     "url": "https://example.com",
-     "publisher": "Example News"
+     "title": "Nvidia scandal propels Congress to crack down on chip exports",
+     "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+     "publisher": "The Verge AI"
     }
    ]
   },
   {
-   "id": "m3",
-   "date": "2026-12-10",
-   "type": "Compute",
-   "lab": "example-lab",
-   "title": "Sample: new data centre announced",
-   "summary": "Sample entry: a lab announces a large new training cluster.",
+   "id": "2026-12-18-four-us-states-sue-ai-labs-over-frontier-model-saf",
+   "date": "2026-12-18",
+   "type": "Policy",
+   "lab": null,
+   "title": "Four US states sue AI labs over frontier model safety practices",
+   "summary": "Four states sued major AI labs, including OpenAI, Anthropic and Google, over what they view as lax safety practices for frontier models. The suit reflects growing legislative pressure on AI harms.",
    "sources": [
     {
-     "title": "Sample source",
-     "url": "https://example.com",
-     "publisher": "Example News"
+     "title": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
+     "url": "https://siliconangle.com/2026/12/18/ai-hits-the-government-buzzsaw-encryption-hits-its-y2k-moment-and-ai-gets-physical/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-anthropic-launches-claude-conjectures-biology-cata",
+   "date": "2026-12-17",
+   "type": "Research",
+   "lab": "anthropic",
+   "title": "Anthropic launches Claude Conjectures biology catalog with grants",
+   "summary": "Anthropic published an open catalog of 270 unreviewed biology conjectures generated by Claude agents from public genome and protein data, and offered up to $100M in grants to test them.",
+   "sources": [
+    {
+     "title": "Anthropic launches Claude Conjectures biology catalog with up to $100M in grants",
+     "url": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-google-agrees-1b-ftc-settlement-letting-schools-di",
+   "date": "2026-12-16",
+   "type": "Policy",
+   "lab": "google",
+   "title": "Google agrees $1B FTC settlement, letting schools disable AI features for students",
+   "summary": "Google agreed to a record $1 billion settlement with the FTC over alleged children's privacy violations under COPPA. It will let schools and families turn off AI features in Search for students.",
+   "sources": [
+    {
+     "title": "Google settles with FTC for $1B, allowing students to turn off AI mode in schools",
+     "url": "https://siliconangle.com/2026/12/16/google-settles-with-ftc-for-1b-allowing-students-to-turn-off-ai-mode-in-schools/",
+     "publisher": "SiliconANGLE AI"
     }
    ]
   }
@@ -149,15 +549,39 @@
    "slug": "2026-w51",
    "start": "2026-12-14",
    "end": "2026-12-20",
-   "title": "Sample week: a new reasoning model and an open-weights release",
-   "intro": "This is a preview of the weekly log. Once the pipeline runs, Claude writes a short original summary of the week's releases and milestones here.",
+   "title": "Four US states sue AI labs over frontier safety as Google settles with FTC",
+   "intro": "Policy drew the most attention this week. Four US states sued major AI labs, including OpenAI, Anthropic and Google, over what they view as lax safety practices for frontier models. Separately, Google agreed to a record $1 billion settlement with the FTC over alleged violations of children's privacy law (COPPA). As part of the settlement, schools and families will be able to turn off AI features in Search for students.\n\nFive models were released. Google DeepMind launched Lyria 4, a music-generation model that produces up to five minutes of audio and is available through the Gemini API, the Gemini app and Flow Music. Google also released Gemini Helium, a midrange language model aimed at multi-step engineering and business automation. Meta released Muse Realtime Voice, a speech-to-speech model that replies within a few hundred milliseconds and scored 87 on the AA Speech-to-Speech Index, ahead of nearly all rivals assessed. Mistral AI previewed Mistral 5 Nano and Flash, developed with Nvidia, which it calls its best open-weight models. Gradium open-sourced three small English text-to-speech models (11.5 MB to 22.1 MB) for on-device use; it says the 13M model beats the earlier 31M model on accuracy and listener preference.\n\nOn research and safety, OpenAI reported that its models wrote inference software for Etched hardware that was absent from their training data, reaching near-roofline performance and improving already-optimized Kimi and DeepSeek workloads. OpenAI's Head of Alignment also published a post arguing that preserving human understanding and agency should be an explicit goal, with research directions that include weaker-supervision training and legibility. Anthropic released a catalog of 270 unreviewed biology conjectures generated by Claude agents and offered up to $100M in grants to test them. Google DeepMind published case studies of scientists using Gemini in Antigravity for a formally verified quantum memory proof, improved AlphaFold 3 predictions and wet-lab-tested enzyme design. Hugging Face mapped 72 third-party AI evaluators and found 31 with pre-release or embedded model access. Across labs, the pattern was agentic systems applied to scientific work, alongside growing legal and regulatory scrutiny.",
    "models": [
-    "example-lab-atlas-3",
-    "sample-research-open-7"
+    "gradium-phonon-45m-phonon-68m-phonon-13m",
+    "google-deepmind-lyria-4",
+    "google-gemini-helium",
+    "meta-platforms-muse-realtime-voice",
+    "mistral-ai-mistral-5-nano"
    ],
    "milestones": [
-    "m1",
-    "m2"
+    "2026-12-18-openai-models-write-optimized-inference-kernels-fo",
+    "2026-12-14-openai-publishes-approach-to-preserving-human-unde",
+    "2026-12-15-gemini-agents-aid-quantum-proof-protein-prediction",
+    "2026-12-15-google-shares-gemini-case-studies-in-quantum-physi",
+    "2026-12-17-hugging-face-maps-72-third-party-ai-evaluators-and",
+    "2026-12-18-four-us-states-sue-ai-labs-over-frontier-model-saf",
+    "2026-12-17-anthropic-launches-claude-conjectures-biology-cata",
+    "2026-12-16-google-agrees-1b-ftc-settlement-letting-schools-di"
+   ]
+  },
+  {
+   "slug": "2026-w50",
+   "start": "2026-12-07",
+   "end": "2026-12-13",
+   "title": "OpenAI releases GPT-6.3 Astra, its new flagship multimodal model",
+   "intro": "OpenAI released GPT-6.3 Astra this week as its new flagship model, available through the API. OpenAI says it is aimed at hard coding, design and professional work, and that it can process audio and video directly rather than only through transcripts or extracted frames.\n\nOpenAI also showed Astra-based agents working with Mazda on car design. According to the companies, the agents autonomously redesigned car parts and whole-vehicle aerodynamics in simulation, cutting drag by 9.3%. They say the work points to faster automotive engineering cycles, with simulation speed becoming the main bottleneck. These are results from simulation, as reported by the developers. Separately, OpenAI published a study of per-query resource use for ChatGPT and Codex. It describes the study as the first from the industry to report both data-centre water and grid water use for AI queries, and it puts the median query at 0.33 watt-hours. No safety or policy changes were logged this week.\n\nOutside OpenAI, Hugging Face released recall-eval, a benchmark of 676 questions across six sets of coding-agent and chat transcripts. It measures how well memory tools find past answers, and it includes a scorer and a baseline tool. Across this week's entries, OpenAI's releases centre on agentic engineering work and on reporting resource costs, while Hugging Face's benchmark targets memory in coding agents.",
+   "models": [
+    "openai-gpt-63-astra"
+   ],
+   "milestones": [
+    "2026-12-09-openais-astra-agents-cut-mazda-car-drag-93-in-simu",
+    "2026-12-09-openai-publishes-per-query-water-and-electricity-s",
+    "2026-12-09-hugging-face-releases-recall-eval-benchmark-for-co"
    ]
   }
  ]
