@@ -1,0 +1,164 @@
+{
+ "site": {
+  "name": "AGI Watch",
+  "url": "https://agiwatch.eu",
+  "sample": true,
+  "updated": "2026-12-22"
+ },
+ "labs": [
+  {
+   "slug": "example-lab",
+   "name": "Example Lab",
+   "country": "US",
+   "type": "Frontier lab",
+   "website": "https://example.com",
+   "description": "Sample lab used to preview the layout."
+  },
+  {
+   "slug": "sample-research",
+   "name": "Sample Research",
+   "country": "FR",
+   "type": "Open-weights lab",
+   "website": "https://example.com",
+   "description": "Sample lab used to preview the layout."
+  },
+  {
+   "slug": "demo-institute",
+   "name": "Demo Institute",
+   "country": "GB",
+   "type": "Safety institute",
+   "website": "https://example.com",
+   "description": "Sample organisation used to preview the layout."
+  }
+ ],
+ "models": [
+  {
+   "slug": "example-lab-atlas-3",
+   "name": "Atlas 3",
+   "lab": "example-lab",
+   "released": "2026-12-18",
+   "kind": "Reasoning model",
+   "access": "API",
+   "summary": "Sample entry: a reasoning model with a longer context window and better tool use than its predecessor.",
+   "claims": [
+    "Sample claim: improved coding on internal tests",
+    "Sample claim: 1M-token context"
+   ],
+   "benchmarks": [
+    {
+     "name": "Sample benchmark",
+     "score": "71.2%"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Sample source",
+     "url": "https://example.com",
+     "publisher": "Example News"
+    }
+   ]
+  },
+  {
+   "slug": "sample-research-open-7",
+   "name": "Open-7",
+   "lab": "sample-research",
+   "released": "2026-12-15",
+   "kind": "Language model",
+   "access": "Open weights",
+   "summary": "Sample entry: an open-weights model released under a permissive licence for commercial use.",
+   "claims": [
+    "Sample claim: runs on a single GPU"
+   ],
+   "benchmarks": [],
+   "sources": [
+    {
+     "title": "Sample source",
+     "url": "https://example.com",
+     "publisher": "Example News"
+    }
+   ]
+  },
+  {
+   "slug": "example-lab-atlas-2",
+   "name": "Atlas 2",
+   "lab": "example-lab",
+   "released": "2026-06-02",
+   "kind": "Multimodal model",
+   "access": "API",
+   "summary": "Sample entry: earlier model of the same family.",
+   "claims": [],
+   "benchmarks": [],
+   "sources": [
+    {
+     "title": "Sample source",
+     "url": "https://example.com",
+     "publisher": "Example News"
+    }
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "id": "m1",
+   "date": "2026-12-19",
+   "type": "Safety research",
+   "lab": "demo-institute",
+   "title": "Sample: evaluation of agent autonomy published",
+   "summary": "Sample entry: a safety institute publishes results from testing how far agents can act without supervision.",
+   "sources": [
+    {
+     "title": "Sample source",
+     "url": "https://example.com",
+     "publisher": "Example News"
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "date": "2026-12-16",
+   "type": "Policy",
+   "lab": null,
+   "title": "Sample: new rules for general-purpose AI models take effect",
+   "summary": "Sample entry: obligations for providers of general-purpose models start to apply.",
+   "sources": [
+    {
+     "title": "Sample source",
+     "url": "https://example.com",
+     "publisher": "Example News"
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "date": "2026-12-10",
+   "type": "Compute",
+   "lab": "example-lab",
+   "title": "Sample: new data centre announced",
+   "summary": "Sample entry: a lab announces a large new training cluster.",
+   "sources": [
+    {
+     "title": "Sample source",
+     "url": "https://example.com",
+     "publisher": "Example News"
+    }
+   ]
+  }
+ ],
+ "weeks": [
+  {
+   "slug": "2026-w51",
+   "start": "2026-12-14",
+   "end": "2026-12-20",
+   "title": "Sample week: a new reasoning model and an open-weights release",
+   "intro": "This is a preview of the weekly log. Once the pipeline runs, Claude writes a short original summary of the week's releases and milestones here.",
+   "models": [
+    "example-lab-atlas-3",
+    "sample-research-open-7"
+   ],
+   "milestones": [
+    "m1",
+    "m2"
+   ]
+  }
+ ]
+}

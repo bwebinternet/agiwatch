@@ -1,0 +1,73 @@
+# Holt neue Modell-Releases und Meilensteine, schreibt sie in data/site.json und committet. Cloudflare veröffentlicht danach automatisch.
+#
+# Start von Hand: GitHub → Actions → „Inhalte erzeugen“ → „Run workflow“
+# Automatisch: jeden Tag um 5:41 UTC (6:41 Uhr MEZ)
+#
+# Benötigtes Secret (Settings → Secrets and variables → Actions):
+#   ANTHROPIC_API_KEY – Einträge aus den Artikeln auslesen, Wochenrückblick schreiben
+
+name: Inhalte erzeugen
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_artikel:
+        description: "Höchstens so viele Artikel pro Lauf prüfen (Kosten)"
+        default: "40"
+      tage:
+        description: "Artikel der letzten N Tage berücksichtigen"
+        default: "4"
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inhalte
+  cancel-in-progress: false
+
+jobs:
+  inhalte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Pakete installieren
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Quellen abholen
+        working-directory: pipeline
+        run: python3 fetch_sources.py --days "${{ inputs.tage || '4' }}"
+
+      - name: Einträge auslesen
+        working-directory: pipeline
+        run: python3 extract_entries.py --max "${{ inputs.max_artikel || '40' }}"
+
+      - name: Wochenrückblick schreiben
+        working-directory: pipeline
+        run: python3 build_weekly.py
+
+      - name: Seite testweise bauen
+        run: |
+          npm ci --no-audit --no-fund
+          npx next build
+
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "agiwatch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/site.json pipeline/data
+          if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
+          git commit -m "Neue Einträge $(date +%Y-%m-%d)"
+          git pull --rebase
+          git push
