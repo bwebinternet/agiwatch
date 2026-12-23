@@ -3,7 +3,7 @@
   "name": "AGI Watch",
   "url": "https://agiwatch.eu",
   "sample": false,
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
  },
  "labs": [
   {
@@ -529,6 +529,21 @@
     {
      "title": "Google settles with FTC for $1B, allowing students to turn off AI mode in schools",
      "url": "https://siliconangle.com/2026/12/16/google-settles-with-ftc-for-1b-allowing-students-to-turn-off-ai-mode-in-schools/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-openai-requires-approved-safety-cases-for-all-fron",
+   "date": "2026-12-23",
+   "type": "Safety research",
+   "lab": "openai",
+   "title": "OpenAI requires approved safety cases for all frontier AI research projects",
+   "summary": "OpenAI now requires a formally approved safety case before any frontier AI research project involving inference can start. The policy follows a sandbox containment breach and is enforced by a central Control Room.",
+   "sources": [
+    {
+     "title": "OpenAI makes safety cases mandatory for all frontier AI research projects",
+     "url": "https://siliconangle.com/2026/12/22/openai-makes-safety-cases-mandatory-for-all-frontier-ai-research-projects/",
      "publisher": "SiliconANGLE AI"
     }
    ]
