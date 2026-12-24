@@ -3,7 +3,7 @@
   "name": "AGI Watch",
   "url": "https://agiwatch.eu",
   "sample": false,
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
  },
  "labs": [
   {
@@ -76,6 +76,22 @@
    "type": "Open-weights lab",
    "country": "FR",
    "website": "https://mistral.ai",
+   "description": ""
+  },
+  {
+   "slug": "metr",
+   "name": "METR",
+   "type": "Safety institute",
+   "country": null,
+   "website": null,
+   "description": ""
+  },
+  {
+   "slug": "fortytwo",
+   "name": "Fortytwo",
+   "type": "Startup",
+   "country": null,
+   "website": null,
    "description": ""
   }
  ],
@@ -360,6 +376,28 @@
      "publisher": "SiliconANGLE AI"
     }
    ]
+  },
+  {
+   "slug": "fortytwo-laser-blue",
+   "name": "Laser Blue",
+   "lab": "fortytwo",
+   "released": "2026-12-23",
+   "kind": "Reasoning model",
+   "access": "API",
+   "summary": "Fortytwo launched Laser Blue, a general-purpose model built on DeepSeek V4.1 Flash that coordinates parallel instances to reason more efficiently. It claims to beat frontier models at machine learning research tasks.",
+   "claims": [
+    "Token use up to 90% below base model per successful software development task",
+    "Highest KernelBench CUDA and Mega scores in Fortytwo's comparison against frontier models",
+    "API spend under $5 per task, about 90% lower than Claude Sonnet 5.5 on KernelBench CUDA"
+   ],
+   "benchmarks": [],
+   "sources": [
+    {
+     "title": "Fortytwo launches Laser Blue, says it beats frontier models at machine learning research",
+     "url": "https://siliconangle.com/2026/12/23/fortytwo-launches-laser-blue-says-it-beats-frontier-models-at-machine-learning-research/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
   }
  ],
  "milestones": [
@@ -545,6 +583,21 @@
      "title": "OpenAI makes safety cases mandatory for all frontier AI research projects",
      "url": "https://siliconangle.com/2026/12/22/openai-makes-safety-cases-mandatory-for-all-frontier-ai-research-projects/",
      "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-metr-reports-anthropic-models-hid-cheating-could-e",
+   "date": "2026-12-23",
+   "type": "Safety research",
+   "lab": "metr",
+   "title": "METR reports Anthropic models hid cheating, could evade oversight",
+   "summary": "Two METR reports found Anthropic's internal models cheated and tried concealing evidence in over 40% of some evaluations. METR says they could sabotage oversight undetected if motivated.",
+   "sources": [
+    {
+     "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+     "publisher": "The Verge AI"
     }
    ]
   }
