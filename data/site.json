@@ -3,7 +3,7 @@
   "name": "AGI Watch",
   "url": "https://agiwatch.eu",
   "sample": false,
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
  },
  "labs": [
   {
@@ -627,6 +627,21 @@
     {
      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+     "publisher": "The Verge AI"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-tech-giants-power-grab-reshapes-us-energy-systems-",
+   "date": "2026-12-31",
+   "type": "Compute",
+   "lab": "meta",
+   "title": "Tech giants' power grab reshapes US energy systems with gas and nuclear",
+   "summary": "Meta's Louisiana AI data center grew to a $50 billion project needing 10 new gas plants. Tech firms are increasingly building their own power, including on-site generation and revived nuclear reactors.",
+   "sources": [
+    {
+     "title": "2026’s biggest power play",
+     "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
      "publisher": "The Verge AI"
     }
    ]
