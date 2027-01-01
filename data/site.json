@@ -3,7 +3,7 @@
   "name": "AGI Watch",
   "url": "https://agiwatch.eu",
   "sample": false,
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
  },
  "labs": [
   {
@@ -91,6 +91,22 @@
    "name": "Fortytwo",
    "type": "Startup",
    "country": null,
+   "website": null,
+   "description": ""
+  },
+  {
+   "slug": "river-ai",
+   "name": "River AI",
+   "type": "Startup",
+   "country": "US",
+   "website": null,
+   "description": ""
+  },
+  {
+   "slug": "spacexsi",
+   "name": "SpaceXSI",
+   "type": "Frontier lab",
+   "country": "US",
    "website": null,
    "description": ""
   }
@@ -395,6 +411,75 @@
     {
      "title": "Fortytwo launches Laser Blue, says it beats frontier models at machine learning research",
      "url": "https://siliconangle.com/2026/12/23/fortytwo-launches-laser-blue-says-it-beats-frontier-models-at-machine-learning-research/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "slug": "river-ai-river-1-base",
+   "name": "River-1-Base",
+   "lab": "river-ai",
+   "released": "2026-12-31",
+   "kind": "Language model",
+   "access": "Open weights",
+   "summary": "River AI open-sourced River-1-Base, a 2.66-trillion-parameter base model it says beats DeepSeek-V4-Pro-Base, trained in 60 days for about $7.5 million.",
+   "claims": [
+    "The 2.66-trillion-parameter model outperforms DeepSeek-V4-Pro-Base across 18 benchmarks.",
+    "Training took 60 days and about 1.38 million graphics card hours, roughly $7.5 million.",
+    "It used about 15 trillion tokens, roughly half the data usually needed for competitive coding reasoning."
+   ],
+   "benchmarks": [],
+   "sources": [
+    {
+     "title": "River AI releases cutting-edge River-1-Base model developed in 60 days",
+     "url": "https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/",
+     "publisher": "SiliconANGLE AI"
+    }
+   ]
+  },
+  {
+   "slug": "spacexsi-grok-5",
+   "name": "Grok 5",
+   "lab": "spacexsi",
+   "released": "2026-12-31",
+   "kind": "Language model",
+   "access": "API",
+   "summary": "SpaceXSI opened a beta of Grok 5, its 1.8-trillion-parameter model for coding, engineering and knowledge work. The company claims it leads rivals on engineering benchmarks, though some rival models score higher on its own table.",
+   "claims": [
+    "No publicly available model matches Grok 5 on real-world engineering benchmarks built from SpaceX and Tesla work",
+    "Grok 5 has a 6% hallucination rate, among the lowest Artificial Analysis has recorded",
+    "A CodeBench 4.1 task costs $4.27 on Grok 5, versus $15.62 on Claude Opus 5.6"
+   ],
+   "benchmarks": [
+    {
+     "name": "TeslaBench",
+     "score": "85.3%"
+    },
+    {
+     "name": "SpaceX guidance, navigation and control engineering evaluation",
+     "score": "94.8%"
+    },
+    {
+     "name": "Artificial Analysis Intelligence Index",
+     "score": "60"
+    },
+    {
+     "name": "AA-Briefcase",
+     "score": "1,822 Elo"
+    },
+    {
+     "name": "HLE-Diamond",
+     "score": "60.2%"
+    },
+    {
+     "name": "Terminal-Bench 4.1",
+     "score": "67.7%"
+    }
+   ],
+   "sources": [
+    {
+     "title": "SpaceXSI opens Grok 5 beta, claiming top results on SpaceX and Tesla engineering tests",
+     "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/",
      "publisher": "SiliconANGLE AI"
     }
    ]
